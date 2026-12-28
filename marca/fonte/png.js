@@ -1,0 +1,4 @@
+// Uso: node png.js  (precisa do Playwright)
+const {chromium}=require('playwright'),fs=require('fs'),p=require('path');const L=p.join(__dirname,'../logo');(async()=>{const b=await chromium.launch(),g=await b.newPage();
+for(const f of fs.readdirSync(L).filter(f=>f.endsWith('.svg'))){const s=fs.readFileSync(p.join(L,f),'utf8'),[,,w,h]=s.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number),n=f.slice(0,-4);
+for(const x of n=='favicon'?[16,32,48]:n.startsWith('icone')?[180,192,512]:n.startsWith('horizontal')?[1200]:[800]){const y=Math.round(x*h/w);await g.setViewportSize({width:x,height:y});await g.setContent(`<style>*{margin:0}svg{display:block;width:${x}px;height:${y}px}</style>`+s);await g.screenshot({path:p.join(L,'png',n+(/favicon|icone/.test(n)?'-'+x:'')+'.png'),omitBackground:true})}}await b.close()})()

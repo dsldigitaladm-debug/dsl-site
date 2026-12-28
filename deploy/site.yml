@@ -1,0 +1,50 @@
+# RASCUNHO. NÃO APLICAR. Nada aqui foi para a VPS. Só o Bruno constrói a imagem, cria o DNS e aplica.
+# Stack "dsl-site": site estático da DSL em subdomínio de TESTE da VPS nova (KVM 4), atrás do Traefik v3 que já existe.
+# Aplicar (no futuro): SITE_HOST=<subdomínio de teste> docker stack deploy -c deploy/site.yml dsl-site
+# Plano de volta: docker stack rm dsl-site (nada mais depende dele; o WordPress segue no ar até a troca do DNS da raiz).
+#
+# Antes de aplicar, conferir com o Bruno (valores do Traefik dele, não adivinhados aqui):
+#  - nome da rede externa que o Traefik usa (abaixo: PREENCHER_REDE_TRAEFIK);
+#  - nome do resolvedor de certificado (abaixo: PREENCHER_RESOLVER) e o entrypoint HTTPS (websecure é o padrão do Traefik);
+#  - o digest da imagem construída (abaixo: PREENCHER).
+version: '3.8'
+services:
+  site:
+    image: ghcr.io/dsldigitaladm-debug/dsl-site@sha256:PREENCHER
+    user: "101:101"
+    read_only: true
+    cap_drop: [ALL]
+    volumes:
+      - type: tmpfs
+        target: /tmp
+        tmpfs: {size: 16777216}
+    networks: [traefik_publica]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/saude"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+    deploy:
+      mode: replicated
+      replicas: 1
+      update_config: {order: start-first, failure_action: rollback, monitor: 1m}
+      rollback_config: {order: start-first}
+      resources:
+        limits: {memory: 64M, cpus: "0.25"}
+        reservations: {memory: 16M}
+      restart_policy: {condition: any}
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=PREENCHER_REDE_TRAEFIK
+        - traefik.http.routers.dsl-site.rule=Host(`${SITE_HOST:?falta SITE_HOST}`)
+        - traefik.http.routers.dsl-site.entrypoints=websecure
+        - traefik.http.routers.dsl-site.tls.certresolver=PREENCHER_RESOLVER
+        - traefik.http.services.dsl-site.loadbalancer.server.port=8080
+networks:
+  traefik_publica:
+    external: true
+    name: PREENCHER_REDE_TRAEFIK
