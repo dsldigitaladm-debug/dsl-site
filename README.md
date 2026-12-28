@@ -30,7 +30,7 @@ Site estático da DSL Marketing Digital (marca Farol), para servir na VPS nova s
 - Redirecionar as URLs que o Google Ads e o app da Meta já usam (`/politica-de-privacidade/` etc.).
 - Preencher no `deploy/`: digest da imagem base e da imagem final, rede e resolvedor do Traefik.
 - Páginas legais (política, termos, exclusão): estão como rascunho no WordPress; foro e endereço faltam; revisão profissional do texto sobre a Evolution.
-- Selo oficial do Google Partner; pesquisa no INPI (pedido "DSL" na classe 35).
+- Selo Google Partner: já no topo do site (`public/partner/`, arquivos oficiais em `marca/google-partner/`, link para a página da agência); falta pôr também na página de desentupidora. Pesquisa no INPI (pedido "DSL" na classe 35).
 - Backup da VPS nova antes de ela servir qualquer produção.
 
 ## Regras
