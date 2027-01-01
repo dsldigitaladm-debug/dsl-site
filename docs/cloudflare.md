@@ -12,16 +12,15 @@ Levantado no site atual em 01/01/2027 (mapa do site e lista de páginas do WordP
 |---|---|
 | `/` | mesma página |
 | `/politica-de-privacidade/` | mesmo endereço |
-| `/politica-de-cookies-br/` | redireciona para a Política de Privacidade (temporário) |
+| `/politica-de-cookies-br/` | mesmo endereço (texto novo, em rascunho) |
 | `/elementor-41/` ("Em construção") | redireciona para o início |
 | `/elementor-landing-page-18/` | já dá "não encontrada" hoje |
 | `paulosalles.dslmarketingdigital.com.br` | não muda: manter o registro DNS como está |
 
 `/termos-de-uso/` e `/exclusao-de-dados/` não existem no site atual; passam a existir no novo. Conferir ainda as URLs finais usadas nas campanhas.
 
-## O que o site atual tem e o novo ainda não tem
-- Etiqueta do Google Ads (`AW-16561388500`). Publicar sem ela interrompe a medição e o remarketing que passam por ela.
-- Aviso de cookies e Política de Cookies.
+## Google Ads e cookies
+A etiqueta `AW-16561388500` do site atual foi mantida (decisão do dono, 01/01/2027) e só carrega depois do "Aceitar" (`public/cookies.js`). **A Política de Cookies é um rascunho:** ler antes de publicar (`fonte/legal/politica-de-cookies-br.html`). Depois de publicado, conferir no Google Ads se a etiqueta aparece como ativa.
 
 ## Passo a passo (só o dono faz)
 

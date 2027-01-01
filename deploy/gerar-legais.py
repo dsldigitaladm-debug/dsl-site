@@ -51,7 +51,8 @@ footer a{{margin:0 10px;display:inline-block;padding:8px 0}}
 <h1>{titulo}</h1>
 {conteudo}
 </main>
-<footer>{rodape}<a href="/politica-de-cookies-br/">Política de Cookies</a></footer>
+<footer>{rodape}<a href="/politica-de-cookies-br/">Política de Cookies</a><a href="#" data-cookies>Preferências de cookies</a></footer>
+<script src="/cookies.js" defer></script>
 </body>
 </html>
 """
