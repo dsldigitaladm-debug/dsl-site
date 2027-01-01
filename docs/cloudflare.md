@@ -6,16 +6,22 @@
 Para o domínio apontar para o Cloudflare, os **servidores de nome (nameservers)** precisam passar para o Cloudflare. O e-mail continua onde está, mas os registros dele passam a ser cadastrados no Cloudflare. Se faltar um registro, o e-mail para de chegar. Há também pelo menos um subdomínio em uso (`paulosalles.dslmarketingdigital.com.br`), que precisa ser copiado.
 
 ## Endereços que não podem quebrar
+Levantado no site atual em 01/01/2027 (mapa do site e lista de páginas do WordPress).
+
 | Endereço atual | No site novo |
 |---|---|
 | `/` | mesma página |
-| `/politica-de-privacidade/` (usado pelo Google Ads e pelo app da Meta) | mesmo endereço |
-| `/termos-de-uso/` | mesmo endereço |
-| `/exclusao-de-dados/` | mesmo endereço |
+| `/politica-de-privacidade/` | mesmo endereço |
 | `/politica-de-cookies-br/` | redireciona para a Política de Privacidade (temporário) |
+| `/elementor-41/` ("Em construção") | redireciona para o início |
+| `/elementor-landing-page-18/` | já dá "não encontrada" hoje |
 | `paulosalles.dslmarketingdigital.com.br` | não muda: manter o registro DNS como está |
 
-**Lista a completar:** o site atual não pôde ser lido deste ambiente. Antes da troca, conferir o mapa do site do WordPress (`/sitemap_index.xml` ou `/wp-sitemap.xml`), as páginas no painel do WordPress e as URLs finais usadas nas campanhas.
+`/termos-de-uso/` e `/exclusao-de-dados/` não existem no site atual; passam a existir no novo. Conferir ainda as URLs finais usadas nas campanhas.
+
+## O que o site atual tem e o novo ainda não tem
+- Etiqueta do Google Ads (`AW-16561388500`). Publicar sem ela interrompe a medição e o remarketing que passam por ela.
+- Aviso de cookies e Política de Cookies.
 
 ## Passo a passo (só o dono faz)
 
