@@ -1,0 +1,37 @@
+/* DSL Marketing Digital. Gerado por fonte/marca.py. Mudança só com aprovação. */
+:root{
+  --cor-amarelo:#ffd91a; /* marca, fundos de destaque */
+  --cor-uva:#2a0f3d; /* texto, botões, fundo escuro */
+  --cor-apoio:#64517a; /* texto menor */
+  --cor-fundo:#ffffff; /* fundo */
+  --cor-fundo-suave:#f3eef7; /* faixas e cartões */
+  --cor-linha:#ddd2e6; /* divisória decorativa */
+  --cor-borda:#8a779c; /* borda de campo */
+  --cor-sucesso:#13704a; /* deu certo */
+  --cor-sucesso-fundo:#dcf3e8; /* fundo de sucesso */
+  --cor-alerta:#855200; /* cuidado, sempre com palavra */
+  --cor-alerta-fundo:#fff1d6; /* fundo de alerta */
+  --cor-erro:#b3261e; /* falhou */
+  --cor-erro-fundo:#fde4e1; /* fundo de erro */
+  --fonte-titulo:Archivo, Arial, sans-serif; /* peso 850, largura 118% */
+  --fonte-texto:Archivo, Arial, sans-serif; /* peso 400 e 600, largura 100% */
+  --tamanho-pequeno:0.875rem;
+  --tamanho-texto:1.0625rem;
+  --tamanho-destaque:1.25rem;
+  --tamanho-titulo-3:clamp(1.7rem,3.2vw,2.5rem);
+  --tamanho-titulo-2:clamp(1.8rem,4vw,2.875rem);
+  --tamanho-titulo-1:clamp(2.2rem,4.9vw,4rem);
+  --espaco-1:4px;
+  --espaco-2:8px;
+  --espaco-3:12px;
+  --espaco-4:16px;
+  --espaco-5:24px;
+  --espaco-6:36px;
+  --espaco-7:56px;
+  --espaco-8:104px;
+  --raio-padrao:18px; /* botões e campos grandes */
+  --raio-campo:11px; /* campos */
+  --raio-cartao:27px; /* cartões */
+  --raio-total:999px; /* abas */
+  --toque-minimo:44px; /* altura mínima de botão e link */
+}
