@@ -1,11 +1,11 @@
 # dsl-site
 
-Site estático da DSL Marketing Digital (marca Farol), para servir na VPS nova sem WordPress. **Rascunho: nada foi publicado, nenhum DNS foi alterado, nada foi aplicado na VPS.** Só o Bruno publica.
+Site estático da DSL Marketing Digital (marca Farol), preparado para o Cloudflare (01/01/2027), sem WordPress. **Como publicar: [`docs/cloudflare.md`](docs/cloudflare.md).** A proposta anterior, na VPS (`deploy/` e o plano abaixo), fica guardada. **Rascunho: nada foi publicado, nenhum DNS foi alterado, nada foi aplicado na VPS.** Só o Bruno publica.
 
 ## O que tem aqui
 | Pasta | O que é |
 |---|---|
-| `public/` | o que o servidor entrega: `index.html` (site completo), `desentupidora-dedetizadora.html` (página de anúncio, proposta) e `video/` |
+| `public/` | o que o servidor entrega: `index.html` (site completo), as páginas em pastas, `404.html`, `_headers`, `_redirects` e `video/` |
 | `fonte/` | fonte editável: `site/pagina.html` + `gerar.py`, e `pagina-desentupidora/` |
 | `marca/` | guia de marca aprovado em 28/12/2026, tokens, logos e fonte Archivo (OFL) |
 | `deploy/` | `Dockerfile`, `nginx.conf` e `site.yml` (stack do Swarm com rótulos do Traefik), em rascunho |
@@ -19,7 +19,7 @@ Site estático da DSL Marketing Digital (marca Farol), para servir na VPS nova s
 ## Como refazer o HTML
 `pip install fonttools brotli`, depois `python3 -I fonte/site/gerar.py` e copiar o resultado (`fonte/marca-e-site-dsl.html`) para `public/index.html`. Na página de desentupidora: `python3 -I fonte/pagina-desentupidora/gerar.py`. Não editar o HTML pronto; editar `pagina.html`.
 
-## Plano de publicação (cada passo só com OK do Bruno)
+## Proposta anterior: VPS (substituída pelo Cloudflare)
 1. Backup do WordPress atual e da zona de DNS (HostGator, só leitura, login do Bruno).
 2. Construir a imagem (`deploy/Dockerfile`, base por digest) e aplicar `deploy/site.yml` em um **subdomínio de teste** da VPS nova, atrás do Traefik, com `noindex`.
 3. Testar no celular, medir o Lighthouse na VPS e conferir WhatsApp, Ligar e formulário.

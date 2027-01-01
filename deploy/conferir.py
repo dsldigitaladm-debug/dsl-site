@@ -16,8 +16,20 @@ for pasta, _, arquivos in os.walk(PUBLIC):
             paginas.append(os.path.join(pasta, a))
 
 
+# Endereços resolvidos por redirecionamento no Cloudflare (public/_redirects)
+REDIRECIONADOS = set()
+arq = os.path.join(PUBLIC, '_redirects')
+if os.path.isfile(arq):
+    for linha in open(arq, encoding='utf-8'):
+        partes = linha.split()
+        if partes and not partes[0].startswith('#'):
+            REDIRECIONADOS.add(partes[0])
+
+
 def existe(rota):
     rota = rota.split('#')[0].split('?')[0]
+    if rota in REDIRECIONADOS:
+        return True
     if not rota.startswith('/'):
         return True
     destino = os.path.join(PUBLIC, rota.lstrip('/'))

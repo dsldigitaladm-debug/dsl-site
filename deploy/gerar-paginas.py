@@ -47,7 +47,7 @@ def main():
     # Página de segmento (proposta): já é um arquivo próprio; ganha endereço em pasta.
     seg = os.path.join(PUBLIC, 'desentupidora-dedetizadora')
     os.makedirs(seg, exist_ok=True)
-    shutil.copyfile(os.path.join(PUBLIC, 'desentupidora-dedetizadora.html'), os.path.join(seg, 'index.html'))
+    shutil.copyfile(os.path.join(RAIZ, 'fonte', 'pagina-desentupidora', 'pronta.html'), os.path.join(seg, 'index.html'))
     print('páginas geradas:', ', '.join('/' + c for c in PAGINAS), '/desentupidora-dedetizadora')
 
 
