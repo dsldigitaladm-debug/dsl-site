@@ -2,6 +2,8 @@
 {
   "name": "dsl-site",
   "compatibility_date": "2026-12-31",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash",
